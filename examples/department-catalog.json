@@ -1,5 +1,5 @@
 {
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "host": {
     "displayName": "Acme Engineering Department",
     "identifier": "did:web:engineering.acme-corp.com",
@@ -7,7 +7,7 @@
   },
   "entries": [
     {
-      "identifier": "urn:air:acme-corp.com:mcp:build-tools",
+      "identifier": "urn:air:acme-corp.com:build-tools:mcp",
       "type": "application/mcp-server-card+json",
       "description": "MCP server exposing CI/CD build pipeline tools.",
       "tags": ["ci", "build", "engineering"],
@@ -19,7 +19,7 @@
       }
     },
     {
-      "identifier": "urn:air:acme-corp.com:skill:code-review",
+      "identifier": "urn:air:acme-corp.com:code-review:skill",
       "displayName": "Code Review Skill",
       "type": "application/agent-skills+md",
       "description": "Agent skill for automated code review and PR feedback.",
@@ -32,7 +32,7 @@
       }
     },
     {
-      "identifier": "urn:air:acme-corp.com:skill:incident-response",
+      "identifier": "urn:air:acme-corp.com:incident-response:skill",
       "displayName": "Incident Response Skill",
       "type": "application/agent-skills+zip",
       "description": "Agent skill bundle for on-call incident triage and runbook execution.",

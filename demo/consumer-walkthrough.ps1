@@ -83,7 +83,7 @@ try {
     $evalSuiteUrl = 'file://' + $evalSuitePath.Replace('\', '/')
     [System.IO.File]::WriteAllText($nestedCatalogPath, @"
 {
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "host": {
     "displayName": "Demo Dataset Registry"
   },
@@ -112,7 +112,7 @@ try {
     $nestedCatalogUrl = 'file://' + $nestedCatalogPath.Replace('\', '/')
     [System.IO.File]::WriteAllText($rootCatalogPath, @"
 {
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "host": {
     "displayName": "Demo AI Registry",
     "identifier": "did:example:demo-registry",

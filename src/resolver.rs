@@ -282,7 +282,7 @@ mod tests {
             })
             .collect();
         let path = dir.join(name);
-        let catalog = json!({ "specVersion": "1.0", "entries": entries });
+        let catalog = json!({ "specVersion": "0.9", "entries": entries });
         std::fs::write(&path, catalog.to_string()).unwrap();
         local_path_to_file_url(path.to_str().unwrap()).unwrap()
     }

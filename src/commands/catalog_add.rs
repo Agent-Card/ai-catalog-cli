@@ -113,7 +113,7 @@ mod tests {
     use super::*;
 
     const CATALOG: &str = r#"{
-        "specVersion": "1.0",
+        "specVersion": "0.9",
         "entries": [{"identifier": "a", "type": "application/json", "url": "https://example.com/a.json"}]
     }"#;
 

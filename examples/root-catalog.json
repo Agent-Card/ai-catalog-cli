@@ -1,5 +1,5 @@
 {
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "host": {
     "displayName": "Acme Corp AI Catalog",
     "identifier": "did:web:acme-corp.com",
@@ -8,7 +8,7 @@
   },
   "entries": [
     {
-      "identifier": "urn:air:acme-corp.com:mcp:knowledge-base",
+      "identifier": "urn:air:acme-corp.com:knowledge-base:mcp",
       "type": "application/mcp-server-card+json",
       "description": "MCP server providing access to the Acme internal knowledge base and documentation search.",
       "tags": [
@@ -24,7 +24,7 @@
       }
     },
     {
-      "identifier": "urn:air:acme-corp.com:a2a:customer-support",
+      "identifier": "urn:air:acme-corp.com:customer-support:a2a",
       "type": "application/a2a-agent-card+json",
       "description": "A2A agent handling customer support ticket triage and resolution routing.",
       "tags": [
@@ -40,7 +40,7 @@
       }
     },
     {
-      "identifier": "urn:air:acme-corp.com:skill:summarization",
+      "identifier": "urn:air:acme-corp.com:summarization:skill",
       "displayName": "Document Summarization Skill",
       "type": "application/agent-skills+md",
       "description": "Agent skill for summarizing long documents, meeting notes, and reports.",
@@ -57,7 +57,7 @@
       }
     },
     {
-      "identifier": "urn:air:acme-corp.com:catalog:engineering",
+      "identifier": "urn:air:acme-corp.com:engineering:catalog",
       "displayName": "Acme Engineering Department Catalog",
       "type": "application/ai-catalog+json",
       "description": "Nested catalog for the Acme Engineering department — CI/CD tools, code review skills, and on-call agents.",
@@ -74,7 +74,7 @@
       }
     },
     {
-      "identifier": "urn:air:acme-corp.com:agent:finance",
+      "identifier": "urn:air:acme-corp.com:finance:agent",
       "displayName": "Acme Finance Agent",
       "type": "application/ai-catalog+json",
       "description": "Finance agent accessible via both A2A and MCP protocols. Use the inner entries to connect via your preferred protocol.",
@@ -104,16 +104,16 @@
         }
       ],
       "data": {
-        "specVersion": "1.0",
+        "specVersion": "0.9",
         "entries": [
           {
-            "identifier": "urn:air:acme-corp.com:a2a:finance",
+            "identifier": "urn:air:acme-corp.com:finance:a2a",
             "type": "application/a2a-agent-card+json",
             "description": "A2A endpoint for the Acme Finance Agent.",
             "url": "https://api.acme-corp.com/agents/finance.json"
           },
           {
-            "identifier": "urn:air:acme-corp.com:mcp:finance",
+            "identifier": "urn:air:acme-corp.com:finance:mcp",
             "type": "application/mcp-server-card+json",
             "description": "MCP endpoint for the Acme Finance Agent.",
             "url": "https://api.acme-corp.com/mcp/finance-card.json"
