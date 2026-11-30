@@ -12,9 +12,9 @@ branding:
 
 inputs:
   version:
-    description: Release (for example 0.4.0 or v0.4.0), or "latest".
+    description: Release (for example 0.9.0 or v0.9.0), or "latest".
     required: false
-    default: "0.4.0"
+    default: "0.9.0"
   github_token:
     description: Token used by the gh CLI to download the release. Defaults to the workflow token.
     required: false
@@ -25,7 +25,7 @@ outputs:
     description: Absolute path to the installed ai-catalog binary
     value: ${{ steps.setup.outputs.ai_catalog_path }}
   version:
-    description: Release tag that was installed, for example v0.4.0
+    description: Release tag that was installed, for example v0.9.0
     value: ${{ steps.setup.outputs.version }}
 
 runs:
