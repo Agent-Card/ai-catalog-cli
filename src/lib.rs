@@ -1229,7 +1229,7 @@ mod tests {
         let (exit_code, stdout, stderr) = run_command(["ai-catalog-cli", "format", "-"], &fixture);
 
         assert_eq!(exit_code, 0);
-        assert!(stdout.contains("\"specVersion\": \"1.0\""));
+        assert!(stdout.contains("\"specVersion\": \"0.9\""));
         assert!(stdout.ends_with('\n'));
         assert!(stderr.is_empty());
     }
@@ -1237,7 +1237,7 @@ mod tests {
     #[test]
     fn reports_validation_errors() {
         let invalid_fixture = r#"{
-    "specVersion": "1.0",
+    "specVersion": "0.9",
     "entries": [
         {
             "identifier": "urn:example:model",
@@ -1260,7 +1260,7 @@ mod tests {
     #[test]
     fn reports_validation_errors_as_json() {
         let invalid_fixture = r#"{
-    "specVersion": "1.0",
+    "specVersion": "0.9",
     "entries": [
         {
             "identifier": "urn:example:model",
@@ -1365,7 +1365,7 @@ mod tests {
             run_command(["ai-catalog-cli", "oci", "unpack", "-"], &packed_stdout);
 
         assert_eq!(exit_code, 0);
-        assert!(stdout.contains("\"specVersion\": \"1.0\""));
+        assert!(stdout.contains("\"specVersion\": \"0.9\""));
         assert!(stdout.contains("\"entries\": ["));
         assert!(stderr.is_empty());
     }
@@ -1421,7 +1421,7 @@ mod tests {
     #[cfg(unix)]
     fn oci_export_layout_with_cosign_writes_signature_and_key_referrers() {
         let fixture = r#"{
-    "specVersion": "1.0",
+    "specVersion": "0.9",
     "entries": [
         {
             "identifier": "urn:example:model",
@@ -1532,7 +1532,7 @@ mod tests {
         );
 
         assert_eq!(exit_code, 0);
-        assert!(stdout.contains("\"specVersion\": \"1.0\""));
+        assert!(stdout.contains("\"specVersion\": \"0.9\""));
         assert!(stdout.contains("\"entries\": ["));
         assert!(stderr.is_empty());
 
@@ -1836,7 +1836,7 @@ mod tests {
             hex::encode(sha2::Sha256::digest(jcs.as_bytes()))
         );
         let subject = serde_json::json!({
-            "identifier": "urn:air:apexretail.com:claims:refund-bot",
+            "identifier": "urn:air:apexretail.com:refund-bot:claims",
             "version": "1.2.0",
             "type": "application/a2a-agent-card+json",
             "digest": digest,
@@ -1870,10 +1870,10 @@ mod tests {
         ));
 
         let mut catalog = serde_json::json!({
-            "specVersion": "1.0",
+            "specVersion": "0.9",
             "host": { "displayName": "Apex Retail", "identifier": VERIFY_SIGNER },
             "entries": [{
-                "identifier": "urn:air:apexretail.com:claims:refund-bot",
+                "identifier": "urn:air:apexretail.com:refund-bot:claims",
                 "version": "1.2.0",
                 "type": "application/a2a-agent-card+json",
                 "data": data,

@@ -11,7 +11,7 @@ The script creates two nested catalogs:
 - **Nested catalog** — two dataset entries (one remote URL, one pullable local file)
 
 Both catalogs follow the AI Catalog spec with `"type"` for entry types and
-`"specVersion": "1.0"`.
+`"specVersion": "0.9"`.
 
 ## Prerequisites
 

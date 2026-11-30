@@ -109,7 +109,7 @@ EOF
 # Nested catalog with two dataset entries
 cat > "$nested_catalog_path" <<EOF
 {
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "host": {
     "displayName": "Demo Dataset Registry"
   },
@@ -138,7 +138,7 @@ EOF
 # nested catalog reference that points at the datasets catalog above
 cat > "$root_catalog_path" <<EOF
 {
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "host": {
     "displayName": "Demo AI Registry",
     "identifier": "did:example:demo-registry",

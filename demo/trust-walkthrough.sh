@@ -121,7 +121,7 @@ trap cleanup EXIT
 # ---------------------------------------------------------------------------
 cat > "$catalog_json" <<'EOF'
 {
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "host": {
     "displayName": "Demo Trust Publisher",
     "identifier": "did:web:demo.example.com"

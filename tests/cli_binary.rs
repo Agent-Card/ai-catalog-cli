@@ -10,7 +10,7 @@ use std::process::{Command, Stdio};
 use serde_json::Value;
 
 const FIXTURE_CATALOG: &str = r#"{
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "host": {"displayName": "Test Registry"},
   "entries": [
     {
@@ -156,7 +156,7 @@ fn catalog_list_json_empty_returns_valid_json() {
     let (ok, stdout, _) = run(cmd_with_home(home.path()).args(["catalog", "list", "--json"]));
     assert!(ok);
     let v: Value = serde_json::from_str(&stdout).expect("catalog list --json should emit JSON");
-    assert_eq!(v["specVersion"], "1.0");
+    assert_eq!(v["specVersion"], "0.9");
     assert!(v["entries"].as_array().unwrap().is_empty());
 }
 
@@ -296,7 +296,7 @@ fn search_json_after_add_returns_valid_catalog() {
     let (ok, stdout, _) = run(cmd_with_home(home.path()).args(["search", "--json", "dataset"]));
     assert!(ok);
     let v: Value = serde_json::from_str(&stdout).expect("search --json should emit JSON");
-    assert_eq!(v["specVersion"], "1.0");
+    assert_eq!(v["specVersion"], "0.9");
     let entries = v["entries"].as_array().unwrap();
     assert!(!entries.is_empty());
     assert!(
@@ -381,7 +381,7 @@ fn pull_unknown_entry_fails() {
 fn write_nested_catalog(dir: &Path, child_url: &str) -> String {
     let parent_json = format!(
         r#"{{
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "entries": [
     {{
       "identifier": "urn:test:nested-catalog",
@@ -400,7 +400,7 @@ fn write_nested_catalog(dir: &Path, child_url: &str) -> String {
 /// Write a child catalog with one entry of type `application/json` (inline data).
 fn write_child_catalog(dir: &Path) -> String {
     let child_json = r#"{
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "entries": [
     {
       "identifier": "urn:test:child-agent",
@@ -418,7 +418,7 @@ fn write_child_catalog(dir: &Path) -> String {
 /// Write a child catalog with TWO entries of the same type (for ambiguity tests).
 fn write_child_catalog_two_json(dir: &Path) -> String {
     let child_json = r#"{
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "entries": [
     {
       "identifier": "urn:test:child-a",
@@ -660,7 +660,7 @@ fn pull_scope_by_file_url_pulls_entry() {
     let home = tempfile::TempDir::new().unwrap();
     let catalog_dir = tempfile::TempDir::new().unwrap();
     let child_json = r#"{
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "entries": [
     {
       "identifier": "urn:test:scoped-agent",
@@ -695,7 +695,7 @@ fn pull_output_stdout_streams_bytes() {
     let home = tempfile::TempDir::new().unwrap();
     let catalog_dir = tempfile::TempDir::new().unwrap();
     let catalog_json = r#"{
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "entries": [
     {
       "identifier": "urn:test:stdout-entry",
@@ -720,13 +720,13 @@ fn pull_output_stdout_streams_bytes() {
 }
 
 const NESTED_REUSE: &str = r#"{
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "entries": [
-    {"identifier": "urn:air:acme.com:agent:finance", "type": "application/a2a-agent-card+json", "url": "https://acme.com/finance.json"},
-    {"identifier": "urn:air:acme.com:catalog:dept", "type": "application/ai-catalog+json", "data": {
-      "specVersion": "1.0",
+    {"identifier": "urn:air:acme.com:finance:agent", "type": "application/a2a-agent-card+json", "url": "https://acme.com/finance.json"},
+    {"identifier": "urn:air:acme.com:dept:catalog", "type": "application/ai-catalog+json", "data": {
+      "specVersion": "0.9",
       "entries": [
-        {"identifier": "urn:air:acme.com:agent:finance", "type": "application/a2a-agent-card+json", "url": "https://acme.com/finance.json"}
+        {"identifier": "urn:air:acme.com:finance:agent", "type": "application/a2a-agent-card+json", "url": "https://acme.com/finance.json"}
       ]
     }}
   ]
@@ -802,7 +802,7 @@ fn nested_catalogs_over_plain_http_are_skipped_with_a_warning() {
     let root = dir.path().join("root.json");
     fs::write(
         &root,
-        r#"{"specVersion": "1.0", "entries": [
+        r#"{"specVersion": "0.9", "entries": [
             {"identifier": "urn:test:leaf", "type": "application/json", "data": {}},
             {"identifier": "urn:test:remote", "type": "application/ai-catalog+json",
              "url": "http://127.0.0.1:9/catalog.json"}]}"#,
@@ -841,7 +841,7 @@ fn write_bound_catalog(dir: &Path, artifact: &str, digest: &str) -> String {
     let path = dir.join("bound.json");
     fs::write(
         &path,
-        serde_json::json!({"specVersion": "1.0", "entries": [entry]}).to_string(),
+        serde_json::json!({"specVersion": "0.9", "entries": [entry]}).to_string(),
     )
     .unwrap();
     format!("file://{}", path.display())

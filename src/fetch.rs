@@ -174,7 +174,7 @@ mod tests {
 
     use ai_catalog_discover::Response;
 
-    const CATALOG: &str = r#"{"specVersion": "1.0", "entries": []}"#;
+    const CATALOG: &str = r#"{"specVersion": "0.9", "entries": []}"#;
 
     /// Serves canned responses, and records the requests.
     #[derive(Default)]

@@ -177,7 +177,7 @@ trap cleanup EXIT
 
 cat > "$catalog_json" <<'EOF'
 {
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "extensions": {
     "com.example.demo": {
       "name": "oci-layout-walkthrough"

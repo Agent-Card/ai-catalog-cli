@@ -69,7 +69,7 @@ impl CacheManager {
         let path = self.registry_path();
         if !path.exists() {
             return Ok(AiCatalog {
-                spec_version: "1.0".to_string(),
+                spec_version: "0.9".to_string(),
                 host: Some(HostInfo {
                     display_name: "ai-catalog local registry".to_string(),
                     identifier: None,
@@ -210,7 +210,7 @@ mod tests {
         let dir = tempfile::TempDir::new().unwrap();
         let cache = make_cache(&dir);
         let registry = cache.read_registry().unwrap();
-        assert_eq!(registry.spec_version, "1.0");
+        assert_eq!(registry.spec_version, "0.9");
         assert!(registry.entries.is_empty());
         let host = registry.host.unwrap();
         assert_eq!(host.display_name, "ai-catalog local registry");
@@ -221,10 +221,10 @@ mod tests {
         let dir = tempfile::TempDir::new().unwrap();
         let cache = make_cache(&dir);
         let mut catalog = cache.read_registry().unwrap();
-        catalog.spec_version = "1.0".to_string();
+        catalog.spec_version = "0.9".to_string();
         cache.write_registry(&catalog).unwrap();
         let read_back = cache.read_registry().unwrap();
-        assert_eq!(read_back.spec_version, "1.0");
+        assert_eq!(read_back.spec_version, "0.9");
     }
 
     #[test]

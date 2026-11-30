@@ -251,7 +251,7 @@ $originalLocation = Get-Location
 try {
     [System.IO.File]::WriteAllText($catalogJson, @'
 {
-  "specVersion": "1.0",
+  "specVersion": "0.9",
   "extensions": {
     "com.example.demo": {
       "name": "oci-layout-walkthrough"

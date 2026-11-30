@@ -232,11 +232,12 @@ fn resolve_output_path(output_path: Option<&str>, stem: &str, ext: &str) -> Path
 }
 
 fn safe_filename(stem: &str, ext: &str) -> String {
-    let base = stem
-        .rsplit(':')
-        .next()
-        .or_else(|| stem.rsplit('/').next())
-        .unwrap_or(stem);
+    let base = urn_air_name(stem).unwrap_or_else(|| {
+        stem.rsplit(':')
+            .next()
+            .or_else(|| stem.rsplit('/').next())
+            .unwrap_or(stem)
+    });
     let sanitised: String = base
         .chars()
         .map(|c| {
@@ -250,6 +251,14 @@ fn safe_filename(stem: &str, ext: &str) -> String {
     format!("{sanitised}.{ext}")
 }
 
+/// The `{name}` of a `urn:air:{publisher}:{name}[:{kind}]` identifier.
+fn urn_air_name(identifier: &str) -> Option<&str> {
+    let (_, rest) = identifier.strip_prefix("urn:air:")?.split_once(':')?;
+    let name = rest.split(':').next()?;
+
+    (!name.is_empty()).then_some(name)
+}
+
 fn extension_for_type(mime: &str) -> &'static str {
     match mime {
         "application/json" | "application/ai-catalog+json" => "json",
@@ -257,5 +266,31 @@ fn extension_for_type(mime: &str) -> &'static str {
         "text/plain" => "txt",
         "application/octet-stream" => "bin",
         _ => "json",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::safe_filename;
+
+    #[test]
+    fn urn_air_names_a_file_after_the_whole_name() {
+        let cases = [
+            ("urn:air:acme.com:code-review", "code-review.json"),
+            ("urn:air:acme.com:code-review:skill", "code-review.json"),
+            (
+                "urn:air:acme.com:engineering/code-review:skill",
+                "engineering_code-review.json",
+            ),
+            (
+                "urn:air:acme.com:engineering.code-review:skill",
+                "engineering_code-review.json",
+            ),
+            ("urn:example:model:embedding", "embedding.json"),
+        ];
+
+        for (identifier, want) in cases {
+            assert_eq!(safe_filename(identifier, "json"), want, "{identifier}");
+        }
     }
 }
