@@ -174,7 +174,7 @@ Pin to a commit SHA if your policy requires it.
 
 | Input | Default | Description |
 |---|---|---|
-| `version` | `0.4.0` | Release to install, or `latest`. |
+| `version` | `0.9.0` | Release to install, or `latest`. |
 | `github_token` | workflow token | Token the `gh` CLI uses to download the release. |
 
 Outputs: `ai_catalog_path` (the binary) and `version` (the installed tag).
