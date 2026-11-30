@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0](https://github.com/Agent-Card/ai-catalog-cli/compare/v0.4.0...v0.5.0) - 2026-11-30
+
+### Added
+
+- [**breaking**] align with AI Catalog spec v0.9.0 ([#79](https://github.com/Agent-Card/ai-catalog-cli/pull/79))
+- *(ci)* add setup-ai-catalog and validate GitHub Actions ([#77](https://github.com/Agent-Card/ai-catalog-cli/pull/77))
+
+### Other
+
+- *(deps)* update dependency renovatebot/renovate to v44.257.9 ([#71](https://github.com/Agent-Card/ai-catalog-cli/pull/71))
+- *(deps)* update github actions ([#73](https://github.com/Agent-Card/ai-catalog-cli/pull/73))
+- *(deps)* update rust crate url to v2.5.9 [security] ([#74](https://github.com/Agent-Card/ai-catalog-cli/pull/74))
+- *(deps)* update rust ([#76](https://github.com/Agent-Card/ai-catalog-cli/pull/76))
+- update the agent skill ([#80](https://github.com/Agent-Card/ai-catalog-cli/pull/80))
+- *(deps)* update dependency ubuntu to v26 ([#72](https://github.com/Agent-Card/ai-catalog-cli/pull/72))
+- update Homebrew formula for v0.4.0 ([#69](https://github.com/Agent-Card/ai-catalog-cli/pull/69))
+
 ## [0.4.0](https://github.com/Agent-Card/ai-catalog-cli/compare/v0.3.0...v0.4.0) - 2026-11-06
 
 ### Added
