@@ -5,31 +5,31 @@
 class AiCatalog < Formula
   desc "Command-line tool for inspecting, validating, and packaging AI Catalog documents"
   homepage "https://github.com/Agent-Card/ai-catalog-cli"
-  version "0.4.0"
+  version "0.9.0"
   license "Apache-2.0"
   head "https://github.com/Agent-Card/ai-catalog-cli.git", branch: "main"
 
   on_macos do
     on_arm do
-      url "https://github.com/Agent-Card/ai-catalog-cli/releases/download/v0.4.0/ai-catalog-darwin-arm64.tar.gz"
-      sha256 "0c875c1f676d67b164469bd17cacc531b795f72ace9a16dce66f2c863ff9867b"
+      url "https://github.com/Agent-Card/ai-catalog-cli/releases/download/v0.9.0/ai-catalog-darwin-arm64.tar.gz"
+      sha256 "b8bbc1ad3dd74bdf8d5e985736391cd6f75e0607bc12cfcfeb683e5a64441c66"
     end
 
     on_intel do
-      url "https://github.com/Agent-Card/ai-catalog-cli/releases/download/v0.4.0/ai-catalog-darwin-amd64.tar.gz"
-      sha256 "8653be27703e0234aacba21066402a7276e7b2729dda98b8743dffb7969b710e"
+      url "https://github.com/Agent-Card/ai-catalog-cli/releases/download/v0.9.0/ai-catalog-darwin-amd64.tar.gz"
+      sha256 "d921ee056f8705654d0d9fc18bc8a901a55d4d10b5e3ee95b07c5e571ceee6a0"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Agent-Card/ai-catalog-cli/releases/download/v0.4.0/ai-catalog-linux-arm64-gnu.tar.gz"
-      sha256 "69001cfe8b6b4cdaba76b347fa57d87348d94a6cbf5853f42b4d44c3be66743a"
+      url "https://github.com/Agent-Card/ai-catalog-cli/releases/download/v0.9.0/ai-catalog-linux-arm64-gnu.tar.gz"
+      sha256 "a5ee8e682dd5ad00739158cf493c0d24d118669c716cebee705fa160bbdfdfbf"
     end
 
     on_intel do
-      url "https://github.com/Agent-Card/ai-catalog-cli/releases/download/v0.4.0/ai-catalog-linux-amd64-gnu.tar.gz"
-      sha256 "ffdf50ab9c98abea09db7634af2e1d5b0329a3684c0f76cee0ba01ef95df6bcd"
+      url "https://github.com/Agent-Card/ai-catalog-cli/releases/download/v0.9.0/ai-catalog-linux-amd64-gnu.tar.gz"
+      sha256 "71fb25d283c88f6169aaef0cbc72e14e5bc65c03489f5943168a9678fb4a95e3"
     end
   end
 
