@@ -1,11 +1,11 @@
 ---
 name: ai-catalog-cli
-description: Use this skill whenever the user wants to discover, inspect, validate, or install AI resources — MCP servers, A2A agents, agent skills, or other AI artifacts — from an AI Catalog. Triggers include requests to find an MCP server, register an MCP server with the agent, install an agent skill, find or connect to an A2A agent, browse available AI tools, search a catalog, validate a catalog document, or work with OCI-packaged catalogs.
+description: Use this skill whenever the user wants to discover, inspect, validate, or install AI resources — MCP servers, A2A agents, agent skills, or other AI artifacts — from an AI Catalog. Triggers include requests to find an MCP server, register an MCP server with the agent, install an agent skill, find or connect to an A2A agent, browse available AI tools, search a catalog, validate a catalog document, or verify catalog signatures, or work with OCI-packaged catalogs.
 license: Apache-2.0
 compatibility: Requires the `ai-catalog` binary on PATH. Install with `cargo install ai-catalog-cli`.
 metadata:
   author: ai-catalog-cli
-  version: "0.1"
+  version: "0.9.0"
 ---
 
 # AI Catalog CLI
@@ -25,7 +25,13 @@ Common entry types:
 | `application/mcp-server-card+json` | MCP server card |
 | `application/a2a-agent-card+json` | A2A agent card |
 | `application/agent-skills+md` | Agent skill (markdown) |
+| `application/agent-skills+zip`, `+gzip`, `+json` | Agent skill bundle or metadata |
+| `application/agent-plugins+zip`, `+gzip` | Agent plugin bundle |
 | `application/ai-catalog+json` | Nested catalog |
+
+This CLI implements AI Catalog spec v0.9, a release candidate for v1.0. Catalogs it writes carry `"specVersion": "0.9"`; it still reads catalogs that declare a major version up to 1.
+
+Identifiers are opaque strings. The recommended form is `urn:air:{publisher}:{name}[:{kind}]`, for example `urn:air:acme.com:engineering/code-review:skill`: the publisher domain, a publisher-defined name that may contain `/` or `.`, and an optional single-segment kind. Never take the last `:` segment as the name.
 
 ## Workflow
 
@@ -43,7 +49,11 @@ Example:
 ai-catalog catalog add ai-tools https://raw.githubusercontent.com/Agent-Card/ai-catalog-cli/main/fixtures/spec-example.json
 ```
 
-Accepts HTTP/HTTPS URLs or `file://` paths. Nested catalogs are fetched and cached automatically.
+Accepts HTTP/HTTPS URLs, `file://` paths, or a bare domain or website. For a domain or an `https://` URL that is not itself a catalog, the CLI follows the spec's discovery procedure: a `Link` header with `rel="ai-catalog"`, an HTML `<link rel="ai-catalog">`, then `/.well-known/ai-catalog.json`. Nested catalogs are fetched and cached automatically.
+
+```bash
+ai-catalog catalog add example example.com
+```
 
 ### 2. Search for entries
 
@@ -90,6 +100,8 @@ ai-catalog pull <identifier> --media-type <mime>             # required when <id
 
 `--scope` obeys the same URI rules as `show` (name or URI).
 
+Without `-o`, the file is named after the identifier's `{name}` for `urn:air` identifiers, with `/` and `.` turned into `_`.
+
 ## Common workflows
 
 ### Install an MCP server into your agent
@@ -134,7 +146,8 @@ To install all skills matching a search:
 ai-catalog search skill --json \
   | jq -r '.entries[].identifier' \
   | while read -r id; do
-      name=${id##*:}
+      # urn:air:{publisher}:{name}[:{kind}] -> {name}, safe as a directory name
+      name=$(printf '%s' "$id" | cut -d: -f4 | tr '/.' '--')
       mkdir -p ~/.agents/skills/"$name"
       ai-catalog pull "$id" -o ~/.agents/skills/"$name"/SKILL.md
     done
@@ -171,15 +184,43 @@ ai-catalog catalog update <name>         # re-fetch from source, skip if unchang
 ai-catalog catalog remove <name-or-url>  # remove and garbage-collect cached objects
 ```
 
-## Validation and formatting
+## Validation, verification and formatting
 
 ```bash
 ai-catalog validate <path|->             # validate catalog JSON against the spec
 ai-catalog validate --json <path|->      # machine-readable validation result
+ai-catalog verify <path|->               # check signatures and artifacts
+ai-catalog verify --json <path|->        # machine-readable verification report
 ai-catalog format <path|->               # pretty-print a catalog document
 ```
 
-Validation reports conformance level (`minimal`, `discoverable`, or `trusted`) and any errors or warnings. Exit code 0 = valid, 1 = invalid.
+`validate` is offline and structural. It reports the conformance level `minimal` or `discoverable` and any errors or warnings, never `trusted`. Exit code 0 = valid, 1 = invalid. With `--json`, match on each error's stable `code`, not its message.
+
+`verify` also checks the trust manifests: each manifest's release binding, its `did-web-v1` signature against the signer's `did:web` document, its validity period, and inline data against the entry digest. Only `verify` reports `trusted`. Each check is `verified`, `failed`, or `unverifiable`.
+
+```bash
+ai-catalog verify --offline --did-document did:web:example.com=did.json catalog.json
+ai-catalog verify --strict catalog.json
+```
+
+- `--did-document DID=PATH` supplies a DID document instead of fetching it (repeatable).
+- `--offline` never fetches; checks that needed a fetch are `unverifiable`.
+- `--strict` also exits 1 when a signed manifest could not be fully verified.
+- Exit code 1 means the catalog is invalid or any check failed.
+
+## Validate in CI
+
+The repository ships GitHub Actions that install a released CLI (checksum-verified) and validate a catalog, reporting each problem as an annotation:
+
+```yaml
+- uses: actions/checkout@v7
+- uses: Agent-Card/ai-catalog-cli/.github/actions/setup-ai-catalog@main
+- uses: Agent-Card/ai-catalog-cli/.github/actions/validate@main
+  with:
+    path: .well-known/ai-catalog.json   # or url: https://example.com/.well-known/ai-catalog.json
+```
+
+`validate` outputs `valid`, `conformance_level`, and `report`, and fails the step on an invalid catalog unless `fail_on_invalid` is `false`.
 
 ## OCI workflows
 
@@ -189,16 +230,26 @@ Use `oci` subcommands to work with OCI-packaged catalogs (e.g. from GHCR):
 # Pack a catalog JSON into an OCI artifact envelope
 ai-catalog oci pack <path|->
 
+# Unpack that JSON artifact set back into a catalog
+ai-catalog oci unpack <path|->
+
 # Push a catalog to an OCI registry (requires `oras` on PATH)
 ai-catalog oci push <path|-> <registry-target>
   # e.g. ai-catalog oci push catalog.json ghcr.io/example/ai-catalog:latest
-  # --plain-http       use HTTP instead of HTTPS
-  # --insecure         skip TLS verification
-  # --cosign-key <key> sign trust manifests
+  # --tag <tag>                 tag to give the catalog (default: latest)
+  # --plain-http                use HTTP instead of HTTPS
+  # --insecure                  skip TLS verification
+  # --to-oci-layout-path <dir>  copy to an image layout instead of a registry
+  # --cosign-key <key>          sign trust manifests (--cosign-public-key attaches the public key)
+  # --sigstore-services <tlog,tsa>  record signatures with public Sigstore services
+  # --signing-config <path>     sign with a Cosign signing config instead
 
 # Export a catalog to an OCI image layout directory
 ai-catalog oci export-layout <path|-> <layout-dir>
-  # --tag <tag>  (default: latest)
+  # --tag <tag>  (default: latest); takes the same signing options as push
+
+# Read the catalog out of an OCI image layout
+ai-catalog oci unpack-layout <layout-dir> [--ref-name <tag>]
 
 # Import an OCI image layout into the local registry
 ai-catalog oci add <name> <layout-dir>
@@ -223,5 +274,5 @@ ai-catalog oci pull <identifier> -o <dir> [--media-type <mime>]
 | Code | Meaning |
 |------|---------|
 | 0 | Success |
-| 1 | Validation errors, parse failures, runtime errors |
+| 1 | Validation or verification failures, parse failures, runtime errors |
 | 2 | Usage errors (missing arguments, unknown options) |
