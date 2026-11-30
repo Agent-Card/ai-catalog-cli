@@ -154,9 +154,8 @@ than the message. `code` is `null` when the input could not be parsed.
 ### Validate in CI
 
 The repository ships composite GitHub Actions under
-[`.github/actions/`](.github/actions), one per job, in the same layout as the
-Directory's `dirctl` actions. `setup-ai-catalog` installs a released
-`ai-catalog` (checksum-verified) and adds it to `PATH`; `validate` runs
+[`.github/actions/`](.github/actions), one per job. `setup-ai-catalog` installs a
+released `ai-catalog` (checksum-verified) and adds it to `PATH`; `validate` runs
 `ai-catalog validate`, reports each problem as an annotation on the run, and
 writes a summary table:
 
