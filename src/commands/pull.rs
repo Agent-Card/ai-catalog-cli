@@ -14,7 +14,10 @@ use crate::error::{Error, Result};
 use crate::fetch::{build_client, fetch_artifact, join};
 use crate::resolver::{ResolvedEntry, Resolver, allowed};
 
-use super::{CATALOG_MIME_TYPE, find_entry_in_registry, find_entry_in_scope, leaf_entries_of};
+use super::{
+    CATALOG_MIME_TYPE, find_all_entries_in_registry, find_all_entries_in_scope, leaf_entries_of,
+    pick_entry,
+};
 
 /// Pull a catalog entry by identifier and write its content to disk.
 ///
@@ -23,20 +26,22 @@ use super::{CATALOG_MIME_TYPE, find_entry_in_registry, find_entry_in_scope, leaf
 ///   - None → error
 ///   - "application/ai-catalog+json" → write the catalog JSON itself
 ///   - other → find the single child entry of that type and write it
+/// `version` selects a specific version when multiple entries share the same identifier.
 pub fn execute(
     identifier: &str,
     output_path: Option<&str>,
     scope: Option<&str>,
     media_type: Option<&str>,
+    version: Option<&str>,
 ) -> Result<()> {
     let cache = CacheManager::new()?;
 
-    let found = if let Some(scope_val) = scope {
-        find_entry_in_scope(identifier, scope_val, &cache)?
+    let candidates = if let Some(scope_val) = scope {
+        find_all_entries_in_scope(identifier, scope_val, &cache)?
     } else {
         // First search the local registry without hitting the network.
-        let found = find_entry_in_registry(identifier, &cache, None)?;
-        if found.is_none() {
+        let candidates = find_all_entries_in_registry(identifier, &cache, None)?;
+        if candidates.is_empty() {
             // The identifier might itself be a URL – try fetching it as a catalog.
             if identifier.starts_with("http://") || identifier.starts_with("https://") {
                 return pull_from_url(identifier, output_path, &cache);
@@ -45,10 +50,10 @@ pub fn execute(
                 "{identifier} — run `ai-catalog search {identifier}` or `ai-catalog catalog add <name> <url>` first"
             )));
         }
-        found
+        candidates
     };
 
-    let found = found.ok_or_else(|| Error::EntryNotFound(identifier.to_string()))?;
+    let found = pick_entry(identifier, candidates, version)?;
 
     dispatch_pull(&found, output_path, media_type, &cache)
 }

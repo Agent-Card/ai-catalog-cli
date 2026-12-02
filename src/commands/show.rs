@@ -9,7 +9,8 @@ use crate::error::{Error, Result};
 use crate::resolver::ResolvedEntry;
 
 use super::{
-    CATALOG_MIME_TYPE, OutputFormat, find_entry_in_registry, find_entry_in_scope, leaf_entries_of,
+    CATALOG_MIME_TYPE, OutputFormat, find_all_entries_in_registry, find_all_entries_in_scope,
+    leaf_entries_of, pick_entry,
 };
 
 /// Show full details of a catalog entry by identifier.
@@ -18,21 +19,23 @@ use super::{
 /// `media_type` disambiguates when the entry resolves to a catalog:
 ///   - None or "application/ai-catalog+json" → show the catalog entry itself
 ///   - other → find the single child entry of that type and show it
+/// `version` selects a specific version when multiple entries share the same identifier.
 pub fn execute(
     identifier: &str,
     output: OutputFormat,
     scope: Option<&str>,
     media_type: Option<&str>,
+    version: Option<&str>,
 ) -> Result<()> {
     let cache = CacheManager::new()?;
 
-    let found = if let Some(scope_val) = scope {
-        find_entry_in_scope(identifier, scope_val, &cache)?
+    let candidates = if let Some(scope_val) = scope {
+        find_all_entries_in_scope(identifier, scope_val, &cache)?
     } else {
-        find_entry_in_registry(identifier, &cache, None)?
+        find_all_entries_in_registry(identifier, &cache, None)?
     };
 
-    let found = found.ok_or_else(|| Error::EntryNotFound(identifier.to_string()))?;
+    let found = pick_entry(identifier, candidates, version)?;
 
     dispatch_show_entry(&found, output, media_type, &cache)
 }

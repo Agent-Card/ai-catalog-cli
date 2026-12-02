@@ -913,3 +913,104 @@ fn pull_refuses_a_weak_digest() {
     assert!(!ok);
     assert!(stderr.contains("cannot check digest"), "{stderr}");
 }
+
+// ── multi-version tests ───────────────────────────────────────────────────────
+
+/// Write a catalog with two entries sharing the same identifier but different versions.
+fn write_multi_version_catalog(dir: &Path) -> String {
+    let catalog = r#"{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:test:versioned-agent",
+      "displayName": "Versioned Agent",
+      "type": "application/json",
+      "version": "1.0.0",
+      "data": {"v": "1.0.0"}
+    },
+    {
+      "identifier": "urn:test:versioned-agent",
+      "displayName": "Versioned Agent",
+      "type": "application/json",
+      "version": "2.0.0",
+      "data": {"v": "2.0.0"}
+    }
+  ]
+}"#;
+    let path = dir.join("multi-version-catalog.json");
+    fs::write(&path, catalog).unwrap();
+    format!("file://{}", path.display())
+}
+
+#[test]
+fn pull_errors_when_multiple_versions_found_and_no_version_given() {
+    let home = tempfile::TempDir::new().unwrap();
+    let dir = tempfile::TempDir::new().unwrap();
+    let catalog_url = write_multi_version_catalog(dir.path());
+
+    let (ok, _, stderr) = run(cmd_with_home(home.path()).args([
+        "pull",
+        "--scope",
+        &catalog_url,
+        "urn:test:versioned-agent",
+    ]));
+
+    assert!(!ok, "should fail when multiple versions exist");
+    assert!(
+        stderr.contains("1.0.0") && stderr.contains("2.0.0"),
+        "error should list available versions: {stderr}"
+    );
+    assert!(
+        stderr.contains("--version"),
+        "error should suggest --version flag: {stderr}"
+    );
+}
+
+#[test]
+fn pull_selects_correct_version_with_version_flag() {
+    let home = tempfile::TempDir::new().unwrap();
+    let dir = tempfile::TempDir::new().unwrap();
+    let out_dir = dir.path().join("out");
+    fs::create_dir(&out_dir).unwrap();
+    let catalog_url = write_multi_version_catalog(dir.path());
+
+    let (ok, stdout, stderr) = run(cmd_with_home(home.path()).args([
+        "pull",
+        "--scope",
+        &catalog_url,
+        "--version",
+        "2.0.0",
+        "--output",
+        out_dir.to_str().unwrap(),
+        "urn:test:versioned-agent",
+    ]));
+
+    assert!(ok, "{stderr}");
+    let written: serde_json::Value = serde_json::from_str(
+        &fs::read_to_string(out_dir.join("versioned-agent.json")).unwrap(),
+    )
+    .unwrap();
+    assert_eq!(written["v"], "2.0.0", "wrong version pulled: {stdout}");
+}
+
+#[test]
+fn pull_errors_on_unknown_version() {
+    let home = tempfile::TempDir::new().unwrap();
+    let dir = tempfile::TempDir::new().unwrap();
+    let catalog_url = write_multi_version_catalog(dir.path());
+
+    let (ok, _, stderr) = run(cmd_with_home(home.path()).args([
+        "pull",
+        "--scope",
+        &catalog_url,
+        "--version",
+        "99.0.0",
+        "urn:test:versioned-agent",
+    ]));
+
+    assert!(!ok);
+    assert!(
+        stderr.contains("99.0.0") || stderr.contains("not found"),
+        "error should mention missing version: {stderr}"
+    );
+}
