@@ -19,6 +19,7 @@ use super::{
 /// `media_type` disambiguates when the entry resolves to a catalog:
 ///   - None or "application/ai-catalog+json" → show the catalog entry itself
 ///   - other → find the single child entry of that type and show it
+///
 /// `version` selects a specific version when multiple entries share the same identifier.
 pub fn execute(
     identifier: &str,

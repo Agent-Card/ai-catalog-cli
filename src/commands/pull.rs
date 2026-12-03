@@ -26,6 +26,7 @@ use super::{
 ///   - None → error
 ///   - "application/ai-catalog+json" → write the catalog JSON itself
 ///   - other → find the single child entry of that type and write it
+///
 /// `version` selects a specific version when multiple entries share the same identifier.
 pub fn execute(
     identifier: &str,
