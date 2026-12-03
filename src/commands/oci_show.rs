@@ -2,7 +2,9 @@
 // Copyright AGNTCY Contributors (https://github.com/agntcy)
 // SPDX-License-Identifier: Apache-2.0
 
-use super::{OCI_PREFIX, OutputFormat, find_all_entries_in_registry, pick_entry, show::dispatch_show_entry};
+use super::{
+    OCI_PREFIX, OutputFormat, find_all_entries_in_registry, pick_entry, show::dispatch_show_entry,
+};
 use crate::cache::CacheManager;
 use crate::error::Result;
 

@@ -986,10 +986,9 @@ fn pull_selects_correct_version_with_version_flag() {
     ]));
 
     assert!(ok, "{stderr}");
-    let written: serde_json::Value = serde_json::from_str(
-        &fs::read_to_string(out_dir.join("versioned-agent.json")).unwrap(),
-    )
-    .unwrap();
+    let written: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(out_dir.join("versioned-agent.json")).unwrap())
+            .unwrap();
     assert_eq!(written["v"], "2.0.0", "wrong version pulled: {stdout}");
 }
 

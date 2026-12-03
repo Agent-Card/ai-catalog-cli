@@ -61,9 +61,14 @@ pub(crate) fn find_all_entries_in_registry(
 ) -> Result<Vec<ResolvedEntry>> {
     let mut resolver = Resolver::offline(cache)?;
     resolver.walk_registry(prefix)?;
-    Ok(resolver.into_found().into_iter().filter(|f| {
-        f.entry.identifier == identifier && (prefix.is_none() || f.source_catalog_url != REGISTRY)
-    }).collect())
+    Ok(resolver
+        .into_found()
+        .into_iter()
+        .filter(|f| {
+            f.entry.identifier == identifier
+                && (prefix.is_none() || f.source_catalog_url != REGISTRY)
+        })
+        .collect())
 }
 
 /// Find all entries matching `identifier` within a specific scope, across all versions.
