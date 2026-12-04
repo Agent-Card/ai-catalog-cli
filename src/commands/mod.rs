@@ -53,20 +53,38 @@ pub enum OutputFormat {
     Json,
 }
 
-/// Resolve an entry within a specific scope: a registered catalog (by name or
-/// source), or a catalog URL, which is fetched and cached on the way.
-pub(crate) fn find_entry_in_scope(
+/// Find all entries matching `identifier` in the registered catalogs, across all versions.
+pub(crate) fn find_all_entries_in_registry(
+    identifier: &str,
+    cache: &CacheManager,
+    prefix: Option<&str>,
+) -> Result<Vec<ResolvedEntry>> {
+    let mut resolver = Resolver::offline(cache)?;
+    resolver.walk_registry(prefix)?;
+    Ok(resolver
+        .into_found()
+        .into_iter()
+        .filter(|f| {
+            f.entry.identifier == identifier
+                && (prefix.is_none() || f.source_catalog_url != REGISTRY)
+        })
+        .collect())
+}
+
+/// Find all entries matching `identifier` within a specific scope, across all versions.
+pub(crate) fn find_all_entries_in_scope(
     identifier: &str,
     scope: &str,
     cache: &CacheManager,
-) -> Result<Option<ResolvedEntry>> {
+) -> Result<Vec<ResolvedEntry>> {
     if scope.contains("://") {
         let mut resolver = Resolver::online(cache)?;
         resolver.fetch(scope)?;
         return Ok(resolver
             .into_found()
             .into_iter()
-            .find(|f| f.entry.identifier == identifier));
+            .filter(|f| f.entry.identifier == identifier)
+            .collect());
     }
     let registry = cache.read_registry()?;
     let catalog_entry = registry
@@ -91,20 +109,50 @@ pub(crate) fn find_entry_in_scope(
     Ok(resolver
         .into_found()
         .into_iter()
-        .find(|f| f.entry.identifier == identifier))
+        .filter(|f| f.entry.identifier == identifier)
+        .collect())
 }
 
-/// Find an entry by identifier in the registered catalogs, catalogs included.
-pub(crate) fn find_entry_in_registry(
+/// From a list of candidates (all sharing the same identifier), pick one entry.
+///
+/// - If `version` is given, filter to that version; error if none match.
+/// - If exactly one candidate remains, return it.
+/// - If multiple remain, error listing the available versions.
+pub(crate) fn pick_entry(
     identifier: &str,
-    cache: &CacheManager,
-    prefix: Option<&str>,
-) -> Result<Option<ResolvedEntry>> {
-    let mut resolver = Resolver::offline(cache)?;
-    resolver.walk_registry(prefix)?;
-    Ok(resolver.into_found().into_iter().find(|f| {
-        f.entry.identifier == identifier && (prefix.is_none() || f.source_catalog_url != REGISTRY)
-    }))
+    mut candidates: Vec<ResolvedEntry>,
+    version: Option<&str>,
+) -> Result<ResolvedEntry> {
+    if candidates.is_empty() {
+        return Err(Error::EntryNotFound(identifier.to_string()));
+    }
+    if let Some(ver) = version {
+        candidates.retain(|c| c.entry.version.as_deref() == Some(ver));
+        if candidates.is_empty() {
+            return Err(Error::EntryNotFound(format!(
+                "{identifier}@{ver} — version not found"
+            )));
+        }
+    }
+    if candidates.len() == 1 {
+        return Ok(candidates.remove(0));
+    }
+    // Multiple versions present — list them and ask the user to specify.
+    let versions: Vec<String> = candidates
+        .iter()
+        .map(|c| {
+            c.entry
+                .version
+                .as_deref()
+                .unwrap_or("<no version>")
+                .to_string()
+        })
+        .collect();
+    Err(Error::Other(format!(
+        "\"{identifier}\" has {} versions: {}\n  Use --version <version> to select one.",
+        versions.len(),
+        versions.join(", ")
+    )))
 }
 
 /// The entries that are not catalogs, of the registered catalogs.

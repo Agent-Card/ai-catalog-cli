@@ -230,6 +230,9 @@ pub struct ShowArgs {
     /// Print the entry as JSON
     #[arg(short, long)]
     pub json: bool,
+    /// Select a specific version when the identifier matches multiple versions
+    #[arg(long)]
+    pub version: Option<String>,
 }
 
 #[derive(Debug, Args)]
@@ -242,4 +245,7 @@ pub struct PullArgs {
     /// File or directory to write to, or '-' for stdout
     #[arg(short, long)]
     pub output: Option<String>,
+    /// Select a specific version when the identifier matches multiple versions
+    #[arg(long)]
+    pub version: Option<String>,
 }
