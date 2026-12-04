@@ -23,6 +23,13 @@ brew trust Agent-Card/ai-catalog-cli
 brew install ai-catalog
 ```
 
+To pin a minor version, install its versioned formula. It is keg-only, so run it by path or link it:
+
+```sh
+brew install ai-catalog@0.10
+"$(brew --prefix ai-catalog@0.10)/bin/ai-catalog" --version
+```
+
 On Windows, install with [WinGet](https://learn.microsoft.com/windows/package-manager/winget/):
 
 ```powershell
