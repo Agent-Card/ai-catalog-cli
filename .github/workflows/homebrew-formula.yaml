@@ -47,15 +47,17 @@ jobs:
       - name: Render Homebrew formula
         env:
           TAG: ${{ inputs.tag }}
-        run: python3 scripts/render_homebrew_formula.py --tag "$TAG"
+        run: |
+          python3 scripts/render_homebrew_formula.py --tag "$TAG"
+          python3 scripts/render_homebrew_formula.py --tag "$TAG" --versioned
 
       - name: Open formula refresh PR
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ inputs.tag }}
-          FORMULA: Formula/ai-catalog.rb
+          FORMULAE: Formula
         run: |
-          if [ -z "$(git status --porcelain -- "$FORMULA")" ]; then
+          if [ -z "$(git status --porcelain -- "$FORMULAE")" ]; then
             echo "Formula already up to date for $TAG"
             exit 0
           fi
@@ -64,7 +66,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$branch"
-          git add "$FORMULA"
+          git add "$FORMULAE"
           git commit -s -m "release: update Homebrew formula for $TAG"
           git push --force --set-upstream origin "$branch"
 
@@ -77,7 +79,7 @@ jobs:
 
           if gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
             --title "release: update Homebrew formula for $TAG" \
-            --body "Repoints \`$FORMULA\` at the $TAG archives and their published SHA256 digests."
+            --body "Repoints \`ai-catalog\` and the versioned \`ai-catalog@<major>.<minor>\` formula at the $TAG archives and their published SHA256 digests."
           then
             exit 0
           fi
