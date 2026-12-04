@@ -34,14 +34,6 @@ ARCHIVES = {
 HEADER = textwrap.dedent(
     """\
     # Copyright AI-Catalog Contributors (https://github.com/Agent-Card/ai-catalog-cli)
-    # Copyright AGNTCY Contributors (https://github.com/agntcy)
-    # SPDX-License-Identifier: Apache-2.0
-
-    """
-)
-VERSIONED_HEADER = textwrap.dedent(
-    """\
-    # Copyright AI-Catalog Contributors (https://github.com/Agent-Card/ai-catalog-cli)
     # SPDX-License-Identifier: Apache-2.0
 
     """
@@ -185,7 +177,7 @@ def render_formula(tag: str, versioned: bool = False) -> str:
         blocks = arch_blocks(base_url, ARCHIVES[os_name])
         body = body.replace(placeholder, f"  on_{os_name} do\n{blocks}\n  end")
 
-    return f"{VERSIONED_HEADER if versioned else HEADER}{body}"
+    return f"{HEADER}{body}"
 
 
 def main() -> int:
