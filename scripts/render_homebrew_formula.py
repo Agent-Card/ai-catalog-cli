@@ -39,6 +39,13 @@ HEADER = textwrap.dedent(
 
     """
 )
+VERSIONED_HEADER = textwrap.dedent(
+    """\
+    # Copyright AI-Catalog Contributors (https://github.com/Agent-Card/ai-catalog-cli)
+    # SPDX-License-Identifier: Apache-2.0
+
+    """
+)
 
 
 def parse_args() -> argparse.Namespace:
@@ -178,7 +185,7 @@ def render_formula(tag: str, versioned: bool = False) -> str:
         blocks = arch_blocks(base_url, ARCHIVES[os_name])
         body = body.replace(placeholder, f"  on_{os_name} do\n{blocks}\n  end")
 
-    return f"{HEADER}{body}"
+    return f"{VERSIONED_HEADER if versioned else HEADER}{body}"
 
 
 def main() -> int:
