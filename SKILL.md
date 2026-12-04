@@ -144,7 +144,7 @@ To install all skills matching a search:
 
 ```bash
 ai-catalog search skill --json \
-  | jq -r '.entries[].identifier' \
+  | jq -r '.entries[] | select(.type == "application/agent-skills+md") | .identifier' \
   | while read -r id; do
       # urn:air:{publisher}:{name}[:{kind}] -> {name}, safe as a directory name
       name=$(printf '%s' "$id" | cut -d: -f4 | tr '/.' '--')
@@ -163,7 +163,7 @@ A2A agent cards (`application/a2a-agent-card+json`) contain `supportedInterfaces
 
 ```bash
 # Pull the agent card
-ai-catalog pull <identifier> -o ./
+ai-catalog pull <identifier> -o ./agent.json
 
 # Extract endpoint and binding
 AGENT_URL=$(jq -r '.supportedInterfaces[0].url'             ./agent.json)
