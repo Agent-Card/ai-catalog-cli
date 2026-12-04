@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0](https://github.com/Agent-Card/ai-catalog-cli/compare/v0.9.0...v0.10.0) - 2026-12-04
+
+### Added
+
+- *(pull,show)* add --version flag for multi-version disambiguation ([#87](https://github.com/Agent-Card/ai-catalog-cli/pull/87))
+
+### Other
+
+- Add cross-host skill plugin marketplace ([#75](https://github.com/Agent-Card/ai-catalog-cli/pull/75))
+- *(deps)* update dependency renovatebot/renovate to v44.262.2 ([#83](https://github.com/Agent-Card/ai-catalog-cli/pull/83))
+- update Homebrew formula for v0.9.0 ([#81](https://github.com/Agent-Card/ai-catalog-cli/pull/81))
+
 ## [0.9.0](https://github.com/Agent-Card/ai-catalog-cli/compare/v0.4.0...v0.9.0) - 2026-11-30
 
 ### Added
