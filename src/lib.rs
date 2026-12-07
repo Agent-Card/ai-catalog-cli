@@ -10,6 +10,8 @@ pub mod fetch;
 pub mod resolver;
 pub mod verify;
 
+pub const SUPPORTED_SPEC_VERSION: &str = "0.9";
+
 use std::fs;
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};

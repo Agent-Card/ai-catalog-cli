@@ -37,7 +37,7 @@ pub(crate) fn catalog_of(entries: impl IntoIterator<Item = CatalogEntry>) -> AiC
         .filter(|e| seen.insert((e.identifier.clone(), e.version.clone())))
         .collect();
     AiCatalog {
-        spec_version: "0.9".to_string(),
+        spec_version: crate::SUPPORTED_SPEC_VERSION.to_string(),
         host: None,
         entries,
         signature: None,
