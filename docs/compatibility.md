@@ -1,8 +1,11 @@
+<!--
+Copyright AI-Catalog Contributors (https://github.com/Agent-Card/ai-catalog-cli)
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Spec compatibility matrix
 
-The AI Catalog specification ([`Agent-Card/ai-catalog`](https://github.com/Agent-Card/ai-catalog))
-and this CLI are released independently, so they can drift. The table below
-records which CLI release targets which specification version.
+The AI Catalog specification ([`Agent-Card/ai-catalog`](https://github.com/Agent-Card/ai-catalog)) and this CLI are released independently, so they can drift. The table below records which CLI release targets which specification version.
 
 | CLI version | Spec version (`specVersion`) | Spec revision | Library crates | Status |
 | ----------- | ---------------------------- | ------------- | -------------- | ------ |
