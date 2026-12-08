@@ -69,7 +69,7 @@ impl CacheManager {
         let path = self.registry_path();
         if !path.exists() {
             return Ok(AiCatalog {
-                spec_version: crate::SUPPORTED_SPEC_VERSION.to_string(),
+                spec_version: "0.9".to_string(),
                 host: Some(HostInfo {
                     display_name: "ai-catalog local registry".to_string(),
                     identifier: None,
