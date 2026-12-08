@@ -136,6 +136,9 @@ This CLI builds on the four AI Catalog library crates, released separately from
 [`ai-catalog-trust`](https://crates.io/crates/ai-catalog-trust), and
 [`ai-catalog-oci`](https://crates.io/crates/ai-catalog-oci).
 
+See the [spec compatibility matrix](docs/compatibility.md) for which CLI
+version targets which AI Catalog specification version.
+
 ## CLI reference
 
 ```
