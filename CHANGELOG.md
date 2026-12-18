@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.1](https://github.com/Agent-Card/ai-catalog-cli/compare/v0.10.0...v0.10.1) - 2026-12-18
+
+### Added
+
+- versioned homebrew formulae ([#93](https://github.com/Agent-Card/ai-catalog-cli/pull/93))
+
+### Other
+
+- *(release)* stop building macOS x86_64 binaries ([#96](https://github.com/Agent-Card/ai-catalog-cli/pull/96))
+- *(deps)* update rust crate serde_json to v1.0.157 [security] ([#94](https://github.com/Agent-Card/ai-catalog-cli/pull/94))
+- spec compatibility matrix ([#95](https://github.com/Agent-Card/ai-catalog-cli/pull/95))
+- update Homebrew formula for v0.10.0 ([#91](https://github.com/Agent-Card/ai-catalog-cli/pull/91))
+
 ## [0.10.0](https://github.com/Agent-Card/ai-catalog-cli/compare/v0.9.0...v0.10.0) - 2026-12-04
 
 ### Added
