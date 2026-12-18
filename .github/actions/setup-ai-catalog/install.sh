@@ -17,9 +17,12 @@ fi
 case "${RUNNER_OS:-$(uname -s)}/${RUNNER_ARCH:-$(uname -m)}" in
   Linux/X64|Linux/x86_64) name="ai-catalog-linux-amd64-gnu" ;;
   Linux/ARM64|Linux/aarch64) name="ai-catalog-linux-arm64-gnu" ;;
-  macOS/X64|Darwin/x86_64) name="ai-catalog-darwin-amd64" ;;
+  macOS/X64|Darwin/x86_64)
+    echo "::error::No prebuilt ai-catalog binary for Intel macOS; build from source with: cargo install ai-catalog-cli" >&2
+    exit 1
+    ;;
   macOS/ARM64|Darwin/arm64) name="ai-catalog-darwin-arm64" ;;
-  *) echo "::error::Unsupported runner: ${RUNNER_OS:-?}/${RUNNER_ARCH:-?} (supported: Linux and macOS, x64 and arm64)" >&2; exit 1 ;;
+  *) echo "::error::Unsupported runner: ${RUNNER_OS:-?}/${RUNNER_ARCH:-?} (supported: Linux x64 and arm64, macOS arm64)" >&2; exit 1 ;;
 esac
 
 dest="${DEST:?DEST is required}"
