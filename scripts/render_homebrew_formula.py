@@ -26,8 +26,9 @@ USER_AGENT = "ai-catalog-cli-release-automation"
 
 # Homebrew on_<os>/on_<cpu> block to release archive name. The gnu Linux
 # archives are used rather than musl: Homebrew targets glibc distributions.
+# There is no Intel macOS archive.
 ARCHIVES = {
-    "macos": {"arm": "darwin-arm64", "intel": "darwin-amd64"},
+    "macos": {"arm": "darwin-arm64"},
     "linux": {"arm": "linux-arm64-gnu", "intel": "linux-amd64-gnu"},
 }
 

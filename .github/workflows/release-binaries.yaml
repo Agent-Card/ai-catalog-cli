@@ -51,10 +51,6 @@ jobs:
             target: aarch64-pc-windows-msvc
             archive: windows-arm64
             build-tool: cargo
-          - runner: macos-15-intel
-            target: x86_64-apple-darwin
-            archive: darwin-amd64
-            build-tool: cargo
           - runner: macos-15
             target: aarch64-apple-darwin
             archive: darwin-arm64

@@ -15,7 +15,7 @@ The crate is named `ai-catalog-cli`; the installed binary is `ai-catalog`.
 
 ## Install
 
-On macOS and Linux, install from the tap in this repository:
+On macOS (Apple silicon) and Linux, install from the tap in this repository:
 
 ```sh
 brew tap Agent-Card/ai-catalog-cli https://github.com/Agent-Card/ai-catalog-cli
@@ -39,7 +39,7 @@ winget install --id AgentCard.AICatalog --exact
 Open a new terminal afterwards so the `ai-catalog` command is on your `PATH`.
 Upgrade later with `winget upgrade --id AgentCard.AICatalog --exact`.
 
-Prebuilt binaries for Linux, macOS, and Windows are attached to each
+Prebuilt binaries for Linux, macOS (Apple silicon), and Windows are attached to each
 [release](https://github.com/Agent-Card/ai-catalog-cli/releases). Download the
 archive for your platform, verify it against the accompanying `.sha256` file,
 and place `ai-catalog` on your `PATH`:
@@ -57,6 +57,8 @@ install -m 0755 ai-catalog /usr/local/bin/
 
 Linux archives come in `gnu` (glibc 2.28 or newer) and `musl` (statically
 linked) flavours; pick `musl` for Alpine or other non-glibc distributions.
+
+There is no Intel macOS build: use `cargo install ai-catalog-cli` there.
 
 With a Rust toolchain installed:
 
@@ -228,7 +230,7 @@ Outputs: `ai_catalog_path` (the binary) and `version` (the installed tag).
 Outputs: `valid` (`true` or `false`), `conformance_level` (`minimal`,
 `discoverable`, or `none`) and `report` (path to the JSON report).
 
-The actions run on Linux and macOS runners (x64 and arm64) and need the `gh` CLI
+The actions run on Linux (x64 and arm64) and macOS (arm64) runners and need the `gh` CLI
 and `jq`, which the GitHub-hosted runners include.
 
 ---
